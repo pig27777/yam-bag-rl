@@ -4,6 +4,7 @@ __pycache__/
 *.py[cod]
 *.mp4
 *.pt
+/MUJOCO_LOG.TXT
 *.egg-info/
 /build/
 /dist/

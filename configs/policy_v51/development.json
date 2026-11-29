@@ -1,0 +1,253 @@
+{
+  "experiment_seed": 18519,
+  "train": {
+    "seed": 28643,
+    "base": 21000000,
+    "worlds": 512
+  },
+  "development": {
+    "seed": 78029,
+    "base": 31000000,
+    "worlds": 128
+  },
+  "sealed": {
+    "legacy": {
+      "seed": 157261,
+      "base": 41000000,
+      "worlds": 200
+    },
+    "iid": {
+      "seed": 573481,
+      "base": 42000000,
+      "worlds": 200
+    },
+    "ood": {
+      "seed": 921713,
+      "base": 43000000,
+      "worlds": 200
+    }
+  },
+  "candidate": {
+    "edge_hypothesis": "rim",
+    "oracle_target_flat": 0.8,
+    "portfolio": [
+      [
+        "legacy",
+        0
+      ],
+      [
+        "legacy",
+        4
+      ],
+      [
+        "rim",
+        2
+      ],
+      [
+        "rim",
+        4
+      ],
+      [
+        "legacy",
+        2
+      ],
+      [
+        "legacy",
+        1
+      ],
+      [
+        "raised",
+        2
+      ],
+      [
+        "raised",
+        4
+      ],
+      [
+        "legacy",
+        18
+      ],
+      [
+        "legacy",
+        19
+      ],
+      [
+        "low",
+        6
+      ],
+      [
+        "rim",
+        6
+      ],
+      [
+        "low",
+        16
+      ],
+      [
+        "legacy",
+        13
+      ],
+      [
+        "legacy",
+        12
+      ],
+      [
+        "rim",
+        19
+      ],
+      [
+        "legacy",
+        9
+      ],
+      [
+        "low",
+        21
+      ],
+      [
+        "low",
+        19
+      ],
+      [
+        "raised",
+        6
+      ],
+      [
+        "rim",
+        11
+      ],
+      [
+        "legacy_+4mm_-12deg",
+        25
+      ],
+      [
+        "legacy",
+        25
+      ],
+      [
+        "legacy",
+        21
+      ],
+      [
+        "rim",
+        26
+      ],
+      [
+        "low",
+        26
+      ],
+      [
+        "raised",
+        26
+      ],
+      [
+        "legacy",
+        24
+      ],
+      [
+        "low",
+        27
+      ],
+      [
+        "rim",
+        30
+      ],
+      [
+        "raised",
+        30
+      ],
+      [
+        "low",
+        30
+      ]
+    ]
+  },
+  "effort": {
+    "complete": 0.6,
+    "partial": 0.2,
+    "episode": 0.15,
+    "macro": 0.05,
+    "channel_probability": 0.2,
+    "gate_bias": -2.0,
+    "projection_std_floor": 0.005
+  },
+  "macro_one": {
+    "length_fraction": 0.27,
+    "width_fraction": 0.16,
+    "max_axis_m": 0.06,
+    "horizontal_sigma": 0.28,
+    "reference_length_m": 0.2222222222,
+    "reference_width_m": 0.1666666667,
+    "ramp_ticks": 7,
+    "max_down_m": 0.005,
+    "max_cross_m": 0.025,
+    "vertical_sigma": 0.09,
+    "orientation_sigma": 0.11
+  },
+  "domain": {
+    "legacy_probability": 0.2,
+    "length_m": [
+      0.16,
+      0.36
+    ],
+    "width_m": [
+      0.12,
+      0.26
+    ],
+    "thickness_m": [
+      0.008,
+      0.045
+    ],
+    "book_mass_kg": [
+      0.18,
+      0.5
+    ],
+    "ood_length_m": [
+      0.316,
+      0.334
+    ],
+    "ood_thickness_m": [
+      0.032,
+      0.045
+    ],
+    "density_kg_m3": [
+      300,
+      1200
+    ],
+    "pad_contact_buffer_m": 0.0022,
+    "close_ramp_ticks": 11,
+    "maximum_close_followthrough_m": 0.002,
+    "development_legacy_probability": 0.4,
+    "coverage_legacy_probability": 0.3,
+    "curriculum": [
+      {
+        "through_round": 2,
+        "legacy_probability": 0.6
+      },
+      {
+        "through_round": 4,
+        "legacy_probability": 0.4
+      }
+    ]
+  },
+  "selector": {
+    "coverage_batches": 6,
+    "epochs": 12,
+    "rank_weight": 0.05,
+    "expanded_refresh_regret": 0.45
+  },
+  "ppo": {
+    "rounds": {
+      "selector": 2,
+      "effort": 3,
+      "macro": 4,
+      "domain": 5,
+      "joint": 6,
+      "kin": 6,
+      "fixed-absolute": 2,
+      "fixed-scaled": 2
+    },
+    "batches_per_round": 4,
+    "epochs": 3
+  },
+  "trajectory_budget_s": 13.48
+}

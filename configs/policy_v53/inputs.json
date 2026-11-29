@@ -1,0 +1,32 @@
+{
+  "name": "Policy V5.3 Rim Sweep",
+  "base_commit": "11f674befbe014a72614d55a64a7dfd231fef904",
+  "use_visual_cnn": false,
+  "observation": {
+    "top_geometry": 12,
+    "proprioception": 62
+  },
+  "rim_reference": {
+    "tangent_limit_Nm": 2.29,
+    "confirmed_tangent_limit_Nm": 2.32,
+    "press_impedance_Nm": 2.245
+  },
+  "v52_stage1": {
+    "fixed_absolute_matched_selector": {
+      "path": "stage1/fixed_absolute_matched_selector/best.pt",
+      "sha256": "cb6a9dc9f07ccf8ff1294860c6b36fe37c99aeed3a0ffe484e247532525f3994"
+    },
+    "fixed_scaled_matched_selector": {
+      "path": "stage1/fixed_scaled_matched_selector/best.pt",
+      "sha256": "94cb4a16dbe977441bbe5d93858156aa1d42c15a9a8cd9e947c1cee348b39284"
+    },
+    "full": {
+      "path": "stage1/full/best.pt",
+      "sha256": "954674aee788f2e0607be8caa51db2e71b78d3f53615c72e2ce156f46c1c1e23"
+    },
+    "independent_kin": {
+      "path": "stage1/independent_kin/best.pt",
+      "sha256": "6e2df3e084d34a13a0b221f28fe6064669993c6442a02c2fd245be994acee464"
+    }
+  }
+}

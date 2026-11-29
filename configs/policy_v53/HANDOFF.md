@@ -1,5 +1,13 @@
 # V5.3 封边扫掠训练交接
 
+## 本机续跑结果（2026-11-29）
+
+四组各完成 42 轮 PPO，随后在锁定权重上完成一次 600 态留出评估。Full Best Teacher 为第 18 轮。权重 SHA-256 为 `3f2ff3ff21ab5ef29025924f017f4bca045856cc18c64c1a8c42e9ffe4c64a70`。[下载 Best Teacher checkpoint](https://github.com/pig27777/yam-bag-rl/blob/b3432541f10f98431df668263d29406c19312ac5/runs/policy-v53-alt-train/exported_teacher/best_teacher_checkpoint.pt)
+
+Full 在 IID 留出集的入篮率为 60.50%，Top-1 Regret 为 18.00 个百分点。相比两个固定扫掠基线均高 2.00 个百分点，两个 95% 置信区间均包含零。接 View 准入为 **FAIL**。
+
+## 暂停时的交接记录（17:21）
+
 本机于 2026-11-29 17:21:13（上海时间）保存第四组 Selector checkpoint 后停止。四组各完成 8,192 条训练前缀与 32 个刷新 epoch。PPO 已完成 0/42 轮，600 个封存留出态尚未使用。
 
 | 角色 | 保存 epoch | 256 态 Top-1 | 成对排序 | cross 收益 |

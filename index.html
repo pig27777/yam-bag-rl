@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Yam_B V5.4 与 Gate 2.3 组会汇报。两阶段架构、候选排序、本体时序与 25 Hz 电流回放。">
+<meta name="theme-color" content="#102334">
+<title>Yam_B V5.4 / Gate 2.3 · 组会汇报</title>
+<style>
+:root{color-scheme:light;--ink:#172b3b;--muted:#486172;--line:#d8e4ea;--paper:#f2f6f7;--white:#fff;--teal:#006f64;--jade:#80e1cc;--navy:#102334;--w:1220px;font-family:Inter,"PingFang SC","Microsoft YaHei UI","Noto Sans CJK SC",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);line-height:1.78;font-size:16px}
+a{color:var(--teal);text-underline-offset:.26em}a:hover{color:#004d47}a:focus-visible,button:focus-visible,video:focus-visible{outline:3px solid #11a998;outline-offset:5px}img,video{max-width:100%}
+.shell{width:min(var(--w),100% - 72px);margin-inline:auto}
+.top{position:sticky;top:0;z-index:4;background:#fcfdfdf5;border-bottom:1px solid var(--line);backdrop-filter:blur(9px)}
+.top .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:62px}
+.brand{color:var(--ink);font-weight:780;font-size:20px;letter-spacing:.025em;text-decoration:none;flex:none}.brand span{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.64rem;background:#07998a}
+.top nav{display:flex;gap:clamp(.55rem,1.9vw,1.65rem);align-items:center}.top nav a{font-size:.86rem;color:var(--muted);text-decoration:none;white-space:nowrap}.top nav a:hover{color:var(--teal)}
+.hero{padding:68px 0 58px;color:#fff;background:radial-gradient(ellipse at 90% 40%,#174957 0%,transparent 57%),linear-gradient(130deg,#102334 40%,#17364c 100%)}
+.hero .shell{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(300px,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.overline{color:#a8ddd6;font-size:.9rem;font-weight:700;letter-spacing:.1em;margin:0 0 10px}
+h1{margin:0;font-size:clamp(2.2rem,5vw,4rem);font-weight:760;letter-spacing:-.045em;line-height:1.18}
+.dek{max-width:700px;margin:18px 0 25px;color:#d3e3ea;font-size:1.03rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.button{display:inline-flex;align-items:center;gap:.38em;padding:.60em 1em;border-radius:7px;text-decoration:none;font-weight:700;border:1px solid #6aa194;cursor:pointer;font-size:.89rem}
+.button.primary{color:#0d302d;background:#9be9d6;border-color:#9be9d6}.button.primary:hover{background:#b1f4e3}.button.ghost{color:#efffff;background:transparent}.button.ghost:hover{background:#234957}
+.scorecard{border:1px solid #527784;border-radius:14px;background:#122b3dbd;padding:10px 23px 11px;margin:0}
+.scorecard>div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:13px 0}.scorecard>div+div{border-top:1px solid #41606f}
+.scorecard dt{color:#e0ecf2;font-size:.92rem}.scorecard dd{font-size:2.05rem;margin:0;font-weight:735;line-height:1.11;letter-spacing:-.04em;color:#a7ebda;font-variant-numeric:tabular-nums}.scorecard dt small{display:block;color:#9ab7c6;font-size:.76rem}
+main{padding:26px 0 58px}
+section{background:var(--white);box-shadow:0 7px 24px #1c3b4a08;margin:18px 0 27px;border:1px solid var(--line);border-radius:15px;padding:clamp(20px,4vw,48px);scroll-margin-top:82px}
+section h2{font-size:clamp(1.4rem,3.2vw,2.06rem);letter-spacing:-.025em;margin:0 0 13px;line-height:1.35;color:var(--ink)}
+section h3{margin:1.7rem 0 .4rem;font-size:1.27rem}section p{max-width:87ch;margin:0 0 1.12em}
+section strong{color:#113345}
+section:last-child{margin-bottom:0}
+figure{margin:22px 0 24px}
+.figure-art{margin-top:1.35rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fafbfc}
+.figure-art img{display:block;width:100%;height:auto}
+figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;padding:.66rem 1rem;color:var(--muted);font-size:.84rem}
+.media{scroll-margin-top:79px;border:1px solid #344c5c;border-radius:12px;overflow:hidden;background:#0d1e2b;color:white}
+.media video{width:100%;display:block;aspect-ratio:16 / 9;background:#0a1520}
+.media figcaption{color:#c4d8df}.media a{color:#9de9d8}
+.table-wrap{overflow:auto;margin:1.25em 0;border:1px solid var(--line);border-radius:9px}
+table{border-collapse:collapse;width:100%;font-size:.91rem;min-width:470px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:.62rem .88rem;vertical-align:top}
+th{background:#eaf2f4;color:#25445a}
+tr+tr>td{border-top:1px solid var(--line)}
+tbody tr:nth-child(even){background:#f8fafb}
+p.note{border-left:3px solid #79b8aa;padding:.5rem .8rem;background:#eff7f5;border-radius:0 5px 5px 0}
+section li{margin:.38rem 0}
+code{font-family:ui-monospace,monospace;color:#20566a;padding:.06em .24em;border-radius:4px;background:#eef4f7}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.89rem;background:#fcfdfd}
+footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:825px){.shell{width:calc(100% - 36px)}.top .shell{min-height:0;flex-direction:column;align-items:flex-start;gap:3px;padding:8px 0}.top nav{flex-wrap:wrap}.hero{padding:43px 0 35px}.hero .shell{grid-template-columns:1fr;gap:24px}.scorecard{max-width:560px}.scorecard dd{font-size:1.72rem}}
+@media print{.top,.actions,footer{display:none}.shell{width:100%}.hero{background:white;color:var(--ink);padding:0 0 14px}.hero .shell{display:block}.hero h1,.dek,.overline{color:#172b3b}.scorecard{display:none}section{border:none;box-shadow:none;padding:6px 0}.table-wrap,figure{break-inside:avoid}.media video{display:none}.media{background:white;color:var(--ink)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header class="top">
+  <div class="shell">
+    <a class="brand" href="#top"><span aria-hidden="true"></span>Yam_B</a>
+    <nav aria-label="汇报章节">
+      <a href="#problem">问题</a>
+      <a href="#architecture">两阶段架构</a>
+      <a href="#mechanism">本体与电流</a>
+      <a href="#evidence">结果与边界</a>
+      <a href="#deployment">真机与问答</a>
+    </nav>
+  </div>
+</header>
+<div class="hero">
+  <div class="shell">
+    <div>
+      <p class="overline">V5.4 DENSE TEACHER · GATE 2.3</p>
+      <h1>接触如何改变<br>软包抓点选择</h1>
+      <p class="dek">稠密候选监督、单俯视 RGB 蒸馏和公开传感重抓。17 分钟组会汇报，基于 600 个封存仿真初态。</p>
+      <div class="actions"><a class="button primary" href="#demo">播放四格演示</a><a class="button ghost" href="group_meeting_brief_v54_gate23.md" download>下载 Markdown 讲稿</a></div>
+    </div>
+    <dl class="scorecard">
+      <div><dt>V5.4 Dense Teacher<small>Single-Shot</small></dt><dd>58.5%</dd></div>
+      <div><dt>Top-Only Current-Only<small>Single-Shot</small></dt><dd>56.8%</dd></div>
+      <div><dt>Top-Only Current-Only<small>允许一次重抓</small></dt><dd>61.5%</dd></div>
+    </dl>
+  </div>
+</div>
+<main class="shell">
+<section id="problem" aria-labelledby="problem-heading">
+<h2 id="problem-heading">1. 研究问题与痛点</h2>
+<p><strong>2 分钟。</strong> 不透明软包的外袋轮廓能提供抓点坐标，载荷偏心、软膜余量和夹住后是否承载需要接触反馈。Gate 2.2 的静态 No-Try Vision-Only 在 600 态上成功 <strong>211/600（35.2%）</strong>。有试探之后仍然需要从候选集中找到可稳定抬起并入篮的抓点。</p>
+<p>统一探测前缀的 Gate 2.3 回放中，V5.3 Teacher 为 <strong>311/600（51.8%）</strong>，几何全候选 Oracle 为 <strong>472/600（78.7%）</strong>，相差 <strong>26.83 pp</strong>。以往稀疏采样只得到实际执行候选的终局反馈。遇到难例时，一条失败结果无法说明同一快照是否存在可靠的替代抓点。把监督改成同快照多候选集合，能直接提供成功与失败候选的排序依据。</p>
+<p class="note"><strong>演讲要点</strong>　先问「外形相近的两只袋子，抓哪一段封边？」再说明后续实验固定同一探测前缀，从而将探测带来的物理变化控制在配对内。</p>
+</section>
+<section id="architecture" aria-labelledby="architecture-heading">
+<h2 id="architecture-heading">2. 两阶段架构与 Set-Aware Selector</h2>
+<p><strong>3 分钟。</strong> 第一阶段冻结 V5.3 试探，Press 为 <strong>2.245 Nm</strong>，Sweep 切向为 <strong>2.32 Nm</strong>。每批用 <strong>4,096</strong> 个仿真环境采集。实际训练集为 <strong>65,536</strong> 个同快照初态，其中 Legacy <strong>16,384</strong> 个、IID <strong>49,152</strong> 个。每态最多并行评测 32 个候选，共 <strong>1,508,719</strong> 条合法候选标签。安全违规的候选标为失败。Teacher 用掩码 BCE、ListNet 与同态正负候选对排序训 48 个 epoch，全程纯监督。新增 Selector 为 <strong>685,185</strong> 参数。</p>
+<figure class="figure-art"><a href="architecture_and_training_flow.png" target="_blank" rel="noopener" aria-label="查看原图"><img src="architecture_and_training_flow.png" alt="两阶段架构和训练路径" loading="lazy"></a><figcaption><span>两阶段架构和训练路径</span><a href="architecture_and_training_flow.pdf">架构图 PDF</a></figcaption></figure>
+<p>第二阶段将 V5.4 蒸馏到 <strong>192×112</strong> Top RGB 策略。GroupNorm CNN 同时学习 12D 外袋框和仅训练时使用的轮廓辅助头。推理从 RGB 预测框生成候选，输入中运行时分割掩码为零。Current-Only 另有 49D 运动学和七路电流代理。三组独立运行 36 轮监督 DAgger，每轮 8,192 条。β 在第 24 轮到零，只从第 25–36 轮选 EMA。Current-Only、Full Proprio、Vision-Only 分别锁于第 30、26、36 轮。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>统一前缀的 600 态 Single-Shot</th>
+<th style="text-align:right">成功数</th>
+<th style="text-align:right">入篮率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V5.3 Teacher</td>
+<td style="text-align:right">311</td>
+<td style="text-align:right">51.8%</td>
+</tr>
+<tr>
+<td>V5.4 Dense Teacher</td>
+<td style="text-align:right">351</td>
+<td style="text-align:right">58.5%</td>
+</tr>
+<tr>
+<td>Gate 2.3 Top-Only Current-Only</td>
+<td style="text-align:right">341</td>
+<td style="text-align:right">56.8%</td>
+</tr>
+<tr>
+<td>Gate 2.3 Top-Only Full Proprio</td>
+<td style="text-align:right">342</td>
+<td style="text-align:right">57.0%</td>
+</tr>
+<tr>
+<td>Gate 2.3 Top-Only Post-Probe Vision-Only</td>
+<td style="text-align:right">329</td>
+<td style="text-align:right">54.8%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Teacher 配对提升 <strong>+6.67 pp</strong>，分层 Bootstrap 95% CI <strong>[+3.17, +10.17] pp</strong>，双侧 Exact McNemar <strong>p=0.00046</strong>。几何 Teacher 门禁报告采用索引克隆的全候选终局口径，V5.3 为 314/600，V5.4 为 351/600，Regret 从 <strong>26.33</strong> 降至 <strong>20.17 pp</strong>。</p>
+<p class="note"><strong>演讲要点</strong>　沿图左边先讲「同物理态造对照」，再沿右边讲「用单俯视去掉部署对几何真值与分割的依赖」。强调 49,152 是 IID 子集，采集总数为 65,536。</p>
+</section>
+<section id="mechanism" aria-labelledby="mechanism-heading">
+<h2 id="mechanism-heading">3. 本体、原始电机电流与闭环重抓</h2>
+<p><strong>6 分钟，含 20 秒视频。</strong></p>
+<p><strong>通道与融合。</strong> Full Proprio 每步 62D，包括 49D 运动学、7 路原始 effort 和 6 路重力补偿后的力矩残差。Current-Only 保留相同运动学，将 effort/残差输入换成六臂关节和夹爪的七路 <strong>5 mA</strong> 量化电流代理。仿真采样由执行器输出与标称 Kₜ 生成，注入偏置、死区、低通及噪声。Selector 输入不包含力矩残差，试探仍由原安全控制器执行。因果 TCN 将运动学编码为 128D，effort/current 编码为 64D，再通过初始门控偏置 −2 的投影残差融合。训练中有 20% 的整回合 effort/current 输入置零。</p>
+<p><strong>候选查询。</strong> H0 含接近与 Press，H1 含 Sweep 与探测归位。两个窗口各压成 12 个时序 token，随几何和图像上下文进入两层 Candidate-History Cross-Attention。每个候选可对不同时间位置分配不同的注意权重。之后两层合法候选 Self-Attention 做集合内比较。机制图中的色条取两层、四头及合法查询候选的均值。右侧点颜色为单个模型内的候选排序，Top-1 短线给出夹爪方向。</p>
+<figure class="figure-art"><a href="proprio_mechanism_case_study.png" target="_blank" rel="noopener" aria-label="查看原图"><img src="proprio_mechanism_case_study.png" alt="本体与原始电流消歧机制的两例对照" loading="lazy"></a><figcaption><span>本体与原始电流消歧机制的两例对照</span><a href="proprio_mechanism_case_study.pdf">机制图 PDF</a></figcaption></figure>
+<p><strong>读图。</strong> A 是 Legacy 偏心松装包 <code>41000161</code>，Current-Only 的 g20 入篮，Vision-Only 的 g1 在抬升阶段滑脱。B 是同属 PE 外观类别的 OOD 大包 <code>43000182</code>，约 36.2 mm 厚、载荷 399 g。B 的 Current-Only g9 入篮，Vision-Only g22 失败。两例同为矩形外袋并带热敏标签，外观和轮廓尺寸仍可见差异。讨论本体增益时用每行右侧的同初态配对。两组模型各自预测框并生成合法候选，因此二维图上的同编号不保证是同一物理抓点。图中合法候选数低于 32 时保留真实数量。可对比 Press 与 Sweep 的波形形状，以及高权重 token 所处时段。注意力权重提供读图线索，干预结果提供配对证据。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>封存干预对 Current-Only 的影响</th>
+<th style="text-align:right">成功率变化</th>
+<th style="text-align:right">Exact McNemar p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨工况历史置乱</td>
+<td style="text-align:right">−7.67 pp</td>
+<td style="text-align:right">4.69e−06</td>
+</tr>
+<tr>
+<td>H1 屏蔽</td>
+<td style="text-align:right">−5.17 pp</td>
+<td style="text-align:right">0.00134</td>
+</tr>
+<tr>
+<td>整回合 Current-off</td>
+<td style="text-align:right">+0.50 pp</td>
+<td style="text-align:right">0.629</td>
+</tr>
+</tbody>
+</table></div>
+<p>Current-off 的 95% CI 为 <strong>[−0.83, +1.83] pp</strong>。这个干预把可用掩码与七路电流一起置零，保留真实运动学。因此这里只能把历史贡献和电流输入的增量分别讨论。</p>
+<p><strong>1-Retry 重抓。</strong> 第一次 Close 后，在前 32 个 Lift 控制 tick 内，用闭合与抬起指间距判断是否接近空抓，并在匹配姿态取前三个关节的电流变化范数。判据为间距 <strong>≤3.5 mm</strong>、匹配误差 <strong>≤0.060 rad</strong>、电流差 <strong>≤0.650 A</strong>，并检查控制器连锁。回到安全高度后，从原排序选取距首次 <strong>≥25 mm</strong> 的最高位合法候选。校准后的观测误触发为 <strong>0/256</strong> 开发验证态、<strong>0/600</strong> 封存态。封存集触发 103 次，实际执行 102 次，新增 28 次成功。成功率由 <strong>56.8%</strong> 增至 <strong>61.5%</strong>，配对 <strong>+4.67 pp</strong>，95% CI <strong>[+3.17, +6.33] pp</strong>，<strong>p=7.45e−09</strong>。平均每态增加 0.82 秒，触发态平均增加 4.76 秒。</p>
+<figure class="media" id="demo">
+<video controls playsinline preload="metadata" poster="yam_group_meeting_demo_poster.jpg" aria-label="四格封存案例回放。左上偏心松装成功，右上 OOD 成功，左下重抓成功，右下同态纯视觉失败">
+<source src="yam_group_meeting_demo.mp4" type="video/mp4">
+<a href="yam_group_meeting_demo.mp4">下载四格演示视频</a>
+</video>
+<figcaption><span>四格封存回放 · 1920×1080 · 25 fps</span><a href="yam_group_meeting_demo.mp4" download>下载 MP4</a></figcaption>
+</figure>
+<p class="note"><strong>演讲要点</strong>　先看左上和右下的同初态对照，再看右上 OOD 成功。左下 <code>42000009</code> 第一次 g3 未形成有效夹持。公开反馈为指间距 0.0 mm、匹配姿态 ΔI 0.489 A，安全归位后 g7 入篮，两个抓点相距 206 mm。底部是每个控制 tick 读取的延迟电流，有三条曲线分别对应 J2、J3、夹爪。Vision-Only 对照格的电流由记录器采样，策略输入保持纯视觉。</p>
+</section>
+<section id="evidence" aria-labelledby="evidence-heading">
+<h2 id="evidence-heading">4. 结论、外观边界与安全门禁</h2>
+<p><strong>4 分钟。</strong> Top-Only Current-Only 对 Vision-Only 的配对差为 <strong>+2.00 pp</strong>，95% CI <strong>[−1.83, +5.83] pp</strong>。相对 Full Proprio 为 <strong>−0.17 pp</strong>，95% CI <strong>[−4.00, +3.67] pp</strong>。两条区间给出了当前样本量下的精度。较强的证据来自保持动作和图像不变的跨工况历史置乱、H1 屏蔽，以及公开反馈重抓。Current-Only 相对同前缀回放的 Gate 2.2 Current-Only 提升 <strong>+6.67 pp</strong>，95% CI <strong>[+2.83, +10.50] pp</strong>。</p>
+<figure class="figure-art"><a href="visual_localization_and_candidates.png" target="_blank" rel="noopener" aria-label="查看原图"><img src="visual_localization_and_candidates.png" alt="四类未见外观上的预测定位与合法候选排序" loading="lazy"></a><figcaption><span>四类未见外观上的预测定位与合法候选排序</span><a href="visual_localization_and_candidates.pdf">外观定位与候选图 PDF</a></figcaption></figure>
+<p>定位图使用试探后的 Top RGB，白虚线为仿真参考框。中心误差是 XYZ 的平均绝对误差，长宽误差使用实际全尺寸。四个外观面板是示例。Gate 2.2 的腕部近景在 t=0、Press 后、Sweep 后的袋面顶点越界比例分别为 <strong>88.1%、100.0%、91.5%</strong>。这是该机位和视野定义下的测量，近远景样本极不平衡。优先保持可落地的单俯视外参，后续将腕部作为遮挡或近距补充单独验证。</p>
+<p>V5.4 在训练平衡抽样与独立开发集的 Top-1 分别为 <strong>61.77%</strong>、<strong>60.74%</strong>，差 <strong>1.03 pp</strong>。同期 Regret 分别为 <strong>19.43</strong>、<strong>20.51 pp</strong>。两组有接近的拟合表现和明显的 Oracle 差距。单点试探的可辨识性、标签窗和模型容量都可能影响这段差距。先停止用仿真追加超参数搜索，改用真机测量定位误差、电流尺度和触发稳定性。</p>
+<p class="note"><strong>安全边界。</strong> Current-Only 单抓与重抓在封存仿真中均为 0 穿筐、0 mm 最大重叠。Full Proprio 的 OOD 初态 <code>43000106</code> 出现 <strong>2.265 mm</strong> 的 Close 重叠，超过 2.0 mm 限额，整套矩阵门禁为 FAIL。Current-Only 通过仿真回放的导出一致性。Capture 标签中 11 个安全违规候选全部计失败。区间和回放结果只支持当前仿真工况下的结论。</p>
+</section>
+<section id="deployment" aria-labelledby="deployment-heading">
+<h2 id="deployment-heading">5. Yam_B 真机验证与论文材料</h2>
+<p><strong>2 分钟。</strong> 以下为建议验证顺序，实物入篮率与安全结果以真机实测为准。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>建议时段</th>
+<th>要完成的验证</th>
+<th>记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D0</td>
+<td>固定 Top，检查相机外参、工作台与筐边投影。用标定板和空袋抽查 12D 框与抓取轴</td>
+<td>外参哈希、图像、框中心误差</td>
+</tr>
+<tr>
+<td>D+1</td>
+<td>对齐 25 Hz 时间戳，用空载和已知载荷标定七路电流。复核符号、零漂、死区、阈值对应的采样分布</td>
+<td>同步 RGB、位置、电流、指间距。记录中止事件</td>
+</tr>
+<tr>
+<td>D+2</td>
+<td>低速分批执行首轮实物抓包。先单抓，复核安全归位与连锁后再开启一次重抓。按偏心松装、典型 IID 和厚重包分别采样</td>
+<td>预注册试验数量与中止条件。保留每次抓取、重抓和失败原因</td>
+</tr>
+</tbody>
+</table></div>
+<p>论文可把同快照全候选监督、历史干预与公开信号重抓作为三个独立贡献写。把仿真与实机的指标分列，附录保留封存评测口径、Full Proprio 超限初态和失败分解。</p>
+<h3>问答预案</h3>
+<ul>
+<li><strong>用电流是不是在换一种方式读力矩？</strong> 仿真用标称力矩常数生成 ADC 代理。策略读取有偏置、噪声和量化的电流，Current-Only 的输入边界剥离力矩残差与逆动力学值。真实相电流映射按关节标定。</li>
+<li><strong>注意力热图证明电流有因果贡献吗？</strong> 热图显示查询在时间上的权重。置乱、H1 屏蔽支持历史有贡献，Current-off 的区间跨 0。重抓的四项联合判据另做配对验证。</li>
+<li><strong>为什么 61.5% 高于 Teacher 的 58.5%？</strong> 61.5% 计入了一次可选重抓。与 Teacher 同口径的 Current-Only 单抓是 56.8%。</li>
+<li><strong>为什么不用腕部继续调参？</strong> 当前腕部近景普遍截断包体轮廓。先用单俯视验证从仿真到真机的标定和电流分布，再评估腕部对遮挡与抓点精修的贡献。</li>
+<li><strong>为什么不宣布 Full Proprio 全通过？</strong> OOD 有一个实测仿真重叠达到 2.265 mm。主报告同时保留该封存态、全矩阵门禁和 Current-Only 仿真记录。</li>
+</ul>
+</section>
+</main>
+<footer><div class="shell"><span>Yam_B · V5.4 与 Gate 2.3 封存仿真回放</span><a href="#top">返回页面顶部 ↑</a></div></footer>
+</body>
+</html>
+

@@ -39,6 +39,15 @@ figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;paddi
 .media{scroll-margin-top:79px;border:1px solid #344c5c;border-radius:12px;overflow:hidden;background:#0d1e2b;color:white}
 .media video{width:100%;display:block;aspect-ratio:16 / 9;background:#0a1520}
 .media figcaption{color:#c4d8df}.media a{color:#9de9d8}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.case-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:#f8fbfc;overflow:hidden}
+.case-card .media{border:0;border-radius:0;margin:0}
+.case-card .case-copy{padding:.75rem .9rem 1.05rem}
+.case-card h3{margin:0 0 .25rem;font-size:1.08rem;line-height:1.45}
+.case-card p{font-size:.88rem;margin:0;color:var(--muted)}
+.case-card figcaption{padding:.42rem .7rem;font-size:.82rem}
+@media(max-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.case-grid{grid-template-columns:1fr;gap:15px}}
 .table-wrap{overflow:auto;margin:1.25em 0;border:1px solid var(--line);border-radius:9px}
 table{border-collapse:collapse;width:100%;font-size:.91rem;min-width:470px;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:.62rem .88rem;vertical-align:top}
@@ -64,6 +73,7 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
       <a href="#architecture">两阶段架构</a>
       <a href="#mechanism">本体与电流</a>
       <a href="#evidence">结果与边界</a>
+      <a href="#full-book-videos">满装书视频</a>
       <a href="#deployment">真机与问答</a>
     </nav>
   </div>
@@ -186,6 +196,17 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
 <p>定位图使用试探后的 Top RGB，白虚线为仿真参考框。中心误差是 XYZ 的平均绝对误差，长宽误差使用实际全尺寸。四个外观面板是示例。Gate 2.2 的腕部近景在 t=0、Press 后、Sweep 后的袋面顶点越界比例分别为 <strong>88.1%、100.0%、91.5%</strong>。这是该机位和视野定义下的测量，近远景样本极不平衡。优先保持可落地的单俯视外参，后续将腕部作为遮挡或近距补充单独验证。</p>
 <p>V5.4 在训练平衡抽样与独立开发集的 Top-1 分别为 <strong>61.77%</strong>、<strong>60.74%</strong>，差 <strong>1.03 pp</strong>。同期 Regret 分别为 <strong>19.43</strong>、<strong>20.51 pp</strong>。两组有接近的拟合表现和明显的 Oracle 差距。单点试探的可辨识性、标签窗和模型容量都可能影响这段差距。先停止用仿真追加超参数搜索，改用真机测量定位误差、电流尺度和触发稳定性。</p>
 <p class="note"><strong>安全边界。</strong> Current-Only 单抓与重抓在封存仿真中均为 0 穿筐、0 mm 最大重叠。Full Proprio 的 OOD 初态 <code>43000106</code> 出现 <strong>2.265 mm</strong> 的 Close 重叠，超过 2.0 mm 限额，整套矩阵门禁为 FAIL。Current-Only 通过仿真回放的导出一致性。Capture 标签中 11 个安全违规候选全部计失败。区间和回放结果只支持当前仿真工况下的结论。</p>
+</section>
+<section id="full-book-videos" aria-labelledby="full-book-heading">
+<h2 id="full-book-heading">满装书失败回放与选点热力图</h2>
+<p>主视角逐帧渲染青色半透明蒙皮的折皱与拉扯，暖色块显示仿真中的书本代理。右上画中画显示策略实际接收的 Top RGB。</p>
+<h3>满装书单抓失败</h3>
+<div class="case-grid"><article class="case-card"><figure class="media"><video controls playsinline preload="none" poster="full_book_videos/failure_1.jpg" aria-label="闭合后未夹住"><source src="full_book_videos/failure_1.mp4" type="video/mp4"><a href="full_book_videos/failure_1.mp4">下载 MP4</a></video><figcaption><span>41000003 · 15.1 秒 · 25 fps</span><a href="full_book_videos/failure_1.mp4" download>下载 MP4</a></figcaption></figure><div class="case-copy"><h3>闭合后未夹住</h3><p>LEGACY · g3</p></div></article>
+<article class="case-card"><figure class="media"><video controls playsinline preload="none" poster="full_book_videos/failure_2.jpg" aria-label="夹住后滑脱"><source src="full_book_videos/failure_2.mp4" type="video/mp4"><a href="full_book_videos/failure_2.mp4">下载 MP4</a></video><figcaption><span>42000006 · 15.1 秒 · 25 fps</span><a href="full_book_videos/failure_2.mp4" download>下载 MP4</a></figcaption></figure><div class="case-copy"><h3>夹住后滑脱</h3><p>IID · g1 · 204 g · 峰值离台间隙 258 mm</p></div></article>
+<article class="case-card"><figure class="media"><video controls playsinline preload="none" poster="full_book_videos/failure_3.jpg" aria-label="抬起后未完成入篮"><source src="full_book_videos/failure_3.mp4" type="video/mp4"><a href="full_book_videos/failure_3.mp4">下载 MP4</a></video><figcaption><span>41000019 · 15.1 秒 · 25 fps</span><a href="full_book_videos/failure_3.mp4" download>下载 MP4</a></figcaption></figure><div class="case-copy"><h3>抬起后未完成入篮</h3><p>LEGACY · g1 · 峰值离台间隙 151 mm</p></div></article></div>
+<h3>Press + Sweep 后怎样选抓点</h3>
+<p>视频先播放试探，再在同一张试探后 RGB 上对比选点分数。青色框为策略预测的外袋框，圆点为实际参与打分的候选。两图共享色标，黄橙色代表更高的分数。左侧保留完整历史，选 <strong>g20</strong> 并在仿真中入篮。右侧屏蔽 H1（Sweep 与归位历史），改选 <strong>g3</strong>，配对回放失败。</p>
+<figure class="media" id="selector-heatmap"><video controls playsinline preload="none" poster="full_book_videos/selector.jpg" aria-label="Press 和 Sweep 后的候选抓点热力图"><source src="full_book_videos/selector.mp4" type="video/mp4"><a href="full_book_videos/selector.mp4">下载 MP4</a></video><figcaption><span>41000011 · 21.5 秒 · 25 fps</span><a href="full_book_videos/selector.mp4" download>下载 MP4</a></figcaption></figure>
 </section>
 <section id="deployment" aria-labelledby="deployment-heading">
 <h2 id="deployment-heading">5. Yam_B 真机验证与论文材料</h2>

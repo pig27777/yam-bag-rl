@@ -1,0 +1,43 @@
+{
+  "state": 41000003,
+  "frames": 1755,
+  "source_frames": 2141,
+  "source_fps": 25,
+  "scan_taps": 25,
+  "contact_taps": 20,
+  "contact_points": 33,
+  "tested_pad_locations": 40,
+  "interpolated_points": 857,
+  "point_z_median_mm": 18.544105529785156,
+  "reference_top_median_mm": 15.75536823272705,
+  "height_error_mm": 2.7887372970581055,
+  "marks": {
+    "first": 4.4,
+    "cloud": 17.36,
+    "reveal": 66.6
+  },
+  "mapping_sensor": "simulated virtual contact normal force, forward-kinematic pad pose",
+  "current_used_by_mapper": false,
+  "reference_used_by_mapper": false,
+  "zero_force_test_hits": 0,
+  "causal_prefix_check": true,
+  "skin_deformation_mm": {
+    "initial": 0.16000000596202557,
+    "during_probe_max": 5.788686328581377
+  },
+  "scan_audit": {
+    "cutoff": 0,
+    "invalid": 0,
+    "probe_contact": 1,
+    "peak_residual": 2.0073230266571045,
+    "captured": 0,
+    "overflow_flags": 0,
+    "crossings": 0,
+    "severe_collisions": false
+  },
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 25
+}

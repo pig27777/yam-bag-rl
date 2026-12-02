@@ -39,6 +39,9 @@ figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.2rem;paddi
 .media{scroll-margin-top:79px;border:1px solid #344c5c;border-radius:12px;overflow:hidden;background:#0d1e2b;color:white}
 .media video{width:100%;display:block;aspect-ratio:16 / 9;background:#0a1520}
 .media figcaption{color:#c4d8df}.media a{color:#9de9d8}
+.tactile-stage-list{display:flex;gap:.5em;flex-wrap:wrap;margin:-.45rem 0 1.25rem}
+.tactile-stage-list button{background:#f1f8f7;border:1px solid #b0cbc8;border-radius:7px;padding:.48em .82em;color:#045b55;font:inherit;font-size:.85rem;cursor:pointer}
+.tactile-stage-list button:hover{background:#dcefeb}
 .case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
 .case-card{min-width:0;border:1px solid var(--line);border-radius:12px;background:#f8fbfc;overflow:hidden}
 .case-card .media{border:0;border-radius:0;margin:0}
@@ -73,7 +76,7 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
       <a href="#architecture">两阶段架构</a>
       <a href="#mechanism">本体与电流</a>
       <a href="#evidence">结果与边界</a>
-      <a href="#full-book-videos">满装书视频</a>
+      <a href="#tactile-reconstruction">触觉点云</a><a href="#full-book-videos">满装书视频</a>
       <a href="#deployment">真机与问答</a>
     </nav>
   </div>
@@ -189,6 +192,20 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
 </figure>
 <p class="note"><strong>演讲要点</strong>　视频左上和右下共用封存初态 <code>41000161</code>，再看右上 <code>43000182</code> 的 OOD 成功。左下 <code>42000009</code> 第一次 g3 未形成有效夹持。公开反馈为指间距 0.0 mm、匹配姿态 ΔI 0.489 A，安全归位后 g7 入篮，两个抓点相距 206 mm。补查了原始批次中 28 个救回案例的首次抓取。按仿真捕获记录，首抓均未形成有效夹持。底部是每个控制 tick 读取的延迟电流，有三条曲线分别对应 J2、J3、夹爪。Vision-Only 对照格的电流由记录器采样，策略输入为 RGB 与其预测的袋框。</p>
 </section>
+<section id="tactile-reconstruction" aria-labelledby="tactile-heading">
+<h2 id="tactile-heading">从黑盒外袋到内部触觉点云</h2>
+<p>开场只见不透明外袋，右侧内部地图为空。随着机器人在不同位置低速探触，白圈标出当前指尖，橙点标出比空袋更强的支撑，青色点云随支撑数据逐步成形。俯视热图用连续色标显示额外法向支撑，黑区表示没有观测。</p>
+<figure class="media">
+<video id="tactile-video" controls playsinline preload="metadata" poster="tactile_mapping/tactile_reconstruction.jpg" aria-label="由不透明外袋逐步重建内部上表面的触觉点云与热图">
+<source src="tactile_mapping/tactile_reconstruction.mp4" type="video/mp4">
+<a href="tactile_mapping/tactile_reconstruction.mp4">下载触觉建图视频</a>
+</video>
+<figcaption><span>封存态 41000003 · 70.2 秒 · 1920×1080 · 25 fps · 接触原速</span>
+<a href="tactile_mapping/tactile_reconstruction.mp4" download>下载 MP4</a><a href="tactile_mapping/touch_surface.ply" download>下载点云 PLY</a></figcaption>
+</figure>
+<div class="tactile-stage-list" aria-label="跳转到视频阶段"><button type="button" data-tactile-seek="0.00">初始未知</button><button type="button" data-tactile-seek="4.40">第一个支撑点</button><button type="button" data-tactile-seek="17.36">点云逐渐成形</button><button type="button" data-tactile-seek="66.60">透明蒙皮对照</button></div>
+<p class="note">本段为独立仿真诊断。建图用虚拟接触力和指尖运动学，5 mA 量化电流同步展示。33 个指尖位置探到额外支撑，带来 857 个局部上表面插值点。探触时蒙皮相对刚体参考的形变量峰值为 5.8 mm。最后一幕揭开半透明蒙皮，并用橙色虚线叠加仿真书本位置供对照。袋底和未探区域仍未知。</p>
+</section>
 <section id="evidence" aria-labelledby="evidence-heading">
 <h2 id="evidence-heading">4. 结论、外观边界与安全门禁</h2>
 <p><strong>4 分钟。</strong> Top-Only Current-Only 对 Vision-Only 的配对差为 <strong>+2.00 pp</strong>，95% CI <strong>[−1.83, +5.83] pp</strong>。相对 Full Proprio 为 <strong>−0.17 pp</strong>，95% CI <strong>[−4.00, +3.67] pp</strong>。两条区间给出了当前样本量下的精度。较强的证据来自保持动作和图像不变的跨工况历史置乱、H1 屏蔽，以及公开反馈重抓。Current-Only 相对同前缀回放的 Gate 2.2 Current-Only 提升 <strong>+6.67 pp</strong>，95% CI <strong>[+2.83, +10.50] pp</strong>。</p>
@@ -250,6 +267,17 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
 </section>
 </main>
 <footer><div class="shell"><span>Yam_B · V5.4 与 Gate 2.3 封存仿真回放</span><a href="#top">返回页面顶部 ↑</a></div></footer>
+<script>
+const tactileVideo = document.querySelector("#tactile-video");
+if (tactileVideo) {
+  document.querySelectorAll("[data-tactile-seek]").forEach((button) => {
+    button.addEventListener("click", () => {
+      tactileVideo.currentTime = Number(button.dataset.tactileSeek);
+      tactileVideo.play().catch(() => {});
+    });
+  });
+}
+</script>
 </body>
 </html>
 

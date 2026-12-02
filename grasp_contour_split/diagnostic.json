@@ -1,0 +1,67 @@
+{
+  "scenario": "diagnostic two-end fill",
+  "fps": 25,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "frames": 510,
+  "marks": {
+    "sweep": 1.56,
+    "first_signal": 1.88,
+    "selection": 3.6,
+    "close": 6.56,
+    "lift": 7.48,
+    "reveal": 16.12
+  },
+  "native_frames": 350,
+  "native_duration_s": 14.0,
+  "outcome": {
+    "success": true,
+    "physics_valid": true,
+    "raw_success": true,
+    "picks": 3,
+    "crossings": 0,
+    "overlaps_mm": 0.0,
+    "time_s": 13.999350547790527,
+    "active_sweep": true,
+    "selected_at": 90,
+    "frames": 350,
+    "pose": [
+      -0.024933261796832085,
+      -0.14527198672294617,
+      0.015063156373798847
+    ],
+    "direction": [
+      -0.010855111293494701,
+      -0.9719230532646179,
+      -0.23504853248596191
+    ],
+    "severe_collisions": false,
+    "captured_before_end": true,
+    "cutoff": 0,
+    "invalid": 0
+  },
+  "side_contact_samples": [
+    16,
+    0
+  ],
+  "peak_excess_force_N": 2.4447968006134033,
+  "gap_mm": 55.29131412949086,
+  "film_deformation_mm": 7.059194056191187,
+  "mapping_signal": "matched empty-bag virtual contact load plus forward-kinematic finger-pad pose",
+  "map_reference_used": false,
+  "map_current_used": false,
+  "one_autonomous_grasp": true,
+  "extra_probe_taps": 0,
+  "zero_load_ablation": true,
+  "causal_prefix_check": true,
+  "device_peak_mib": 9409,
+  "input_sha256": {
+    "held_out_600_gate23.json": "2a9d7390011feac8acac851505ccd48c6b5f88a2f0b00c0a39b088473f2fe068",
+    "best_top_current_v54.pt": "f15f11ed6aba005d5ec746aa42d8fee3727a6d69d868b68185301ca381fe99b6",
+    "best.pt": "e19f46108d325e4378d3e4811bf2a57dc017f4a9ac7ddd985908190835bbc826",
+    "best_teacher_v54.pt": "0211bd06bc314c63d2da8147defc726faa58af3d015041690e056f336e6a998d",
+    "sealed_plan.json": "21bd0fd812bcad1581e0e170f267bdd1f856736bddd276b5ff61260d8ea6b61e"
+  }
+}

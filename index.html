@@ -76,7 +76,7 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
       <a href="#architecture">两阶段架构</a>
       <a href="#mechanism">本体与电流</a>
       <a href="#evidence">结果与边界</a>
-      <a href="#tactile-reconstruction">触觉点云</a><a href="#full-book-videos">满装书视频</a>
+      <a href="#head-tail-grasp-contour">头尾分装</a><a href="#tactile-reconstruction">触觉点云</a><a href="#full-book-videos">满装书视频</a>
       <a href="#deployment">真机与问答</a>
     </nav>
   </div>
@@ -192,6 +192,20 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
 </figure>
 <p class="note"><strong>演讲要点</strong>　视频左上和右下共用封存初态 <code>41000161</code>，再看右上 <code>43000182</code> 的 OOD 成功。左下 <code>42000009</code> 第一次 g3 未形成有效夹持。公开反馈为指间距 0.0 mm、匹配姿态 ΔI 0.489 A，安全归位后 g7 入篮，两个抓点相距 206 mm。补查了原始批次中 28 个救回案例的首次抓取。按仿真捕获记录，首抓均未形成有效夹持。底部是每个控制 tick 读取的延迟电流，有三条曲线分别对应 J2、J3、夹爪。Vision-Only 对照格的电流由记录器采样，策略输入为 RGB 与其预测的袋框。</p>
 </section>
+<section id="head-tail-grasp-contour" aria-labelledby="head-tail-grasp-heading">
+<h2 id="head-tail-grasp-heading">头尾分装 · 抓取中的感知等高线</h2>
+<p>同一外袋两端各装一件物品，中间留空。冻结的 Top-Only Current-Only 自主完成一次 Press、Sweep、选点、夹持和提起。右侧等高线随现场接触更新，青色标记标出实际抓点 <strong>g3</strong>。左侧同时显示 Top RGB、电流和夹爪开度。</p>
+<figure class="media">
+<video id="head-tail-grasp-video" controls playsinline preload="metadata" poster="grasp_contour_split/head_tail_grasp_contour.jpg" aria-label="头尾分装的单次自主抓取与实时接触等高线">
+<source src="grasp_contour_split/head_tail_grasp_contour.mp4" type="video/mp4">
+<a href="grasp_contour_split/head_tail_grasp_contour.mp4">下载头尾分装等高线视频</a>
+</video>
+<figcaption><span>一次入篮 · 20.4 秒 · 1920×1080 · 25 fps</span>
+<a href="grasp_contour_split/head_tail_grasp_contour.mp4" download>下载 MP4</a><a href="grasp_contour_split/head_tail_grasp_contour.jpg">查看对照图</a></figcaption>
+</figure>
+<div class="tactile-stage-list" aria-label="跳转到抓取阶段"><button type="button" data-tactile-seek="1.88">扫掠显现等高线</button><button type="button" data-tactile-seek="3.60">策略选点</button><button type="button" data-tactile-seek="6.56">闭合夹持</button><button type="button" data-tactile-seek="16.12">半透明对照</button></div>
+<p class="note">等高线来自仿真虚拟法向接触力与指尖位置，并减去同动作空袋的基线。头端出现明显支撑，尾端留在未知区。末尾的半透明蒙皮与黄色虚线只显示仿真参考，两件物品之间的间隔约 55 mm。</p>
+</section>
 <section id="tactile-reconstruction" aria-labelledby="tactile-heading">
 <h2 id="tactile-heading">从黑盒外袋到内部触觉点云</h2>
 <p>开场只见不透明外袋，右侧内部地图为空。随着机器人在不同位置低速探触，白圈标出当前指尖，橙点标出比空袋更强的支撑，青色点云随支撑数据逐步成形。俯视热图用连续色标显示额外法向支撑，黑区表示没有观测。</p>
@@ -268,15 +282,13 @@ footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap
 </main>
 <footer><div class="shell"><span>Yam_B · V5.4 与 Gate 2.3 封存仿真回放</span><a href="#top">返回页面顶部 ↑</a></div></footer>
 <script>
-const tactileVideo = document.querySelector("#tactile-video");
-if (tactileVideo) {
-  document.querySelectorAll("[data-tactile-seek]").forEach((button) => {
-    button.addEventListener("click", () => {
-      tactileVideo.currentTime = Number(button.dataset.tactileSeek);
-      tactileVideo.play().catch(() => {});
-    });
+document.querySelectorAll("[data-tactile-seek]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const video = button.closest("section").querySelector("video");
+    video.currentTime = Number(button.dataset.tactileSeek);
+    video.play().catch(() => {});
   });
-}
+});
 </script>
 </body>
 </html>
